@@ -1,11 +1,13 @@
 import streamlit as st
 from groq import Groq
 
+client = Groq(api_key=st.secrets["GROQ_API_KEY"])
+
 st.title("🤖 My Chatbot")
 
 audio_input = st.audio_input("record your audio")
 
-client = Groq(api_key=st.secrets["GROQ_API_KEY"])
+
 
 prompt = st.chat_input("Type your message here....")
 
